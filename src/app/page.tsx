@@ -68,7 +68,7 @@ const HERO_SLIDES = [
   },
 ];
 
-// প্রতিটি ক্যাটাগরির নিজস্ব থিম অনুযায়ী নির্ভুল ইমেজ সেটআপ
+// প্রতিটি ক্যাটাগরির নিজস্ব থিম ও নির্ভুল ব্যাকগ্রাউন্ড ছবি
 const ADVENTURE_CATEGORIES = [
   {
     id: "beaches",
@@ -77,7 +77,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "সমুদ্র সৈকত",
     subtitle_en: "Golden sands & coastal waves",
     subtitle_bn: "সোনালি বালুকাবেলা ও উপকূল",
-    image: "/images/COX-01_Cox_s_Bazar_Sea_Beach_Himchari.jpg",
+    image: "/images/category_beaches.jpg",
     gradient: "from-sky-900 via-cyan-800 to-blue-950",
     keywords: ["সৈকত", "beach", "কুয়াকাটা", "পতেঙ্গা", "কক্সবাজার"],
   },
@@ -88,7 +88,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "পাহাড় ও পর্বত",
     subtitle_en: "Misty peaks & highland trails",
     subtitle_bn: "মেঘের পাহাড়, চূড়া ও ভিউপয়েন্ট",
-    image: "/images/BAN-01_Nilgiri_Nilachal_Chimbuk.jpg",
+    image: "/images/category_hills_mountains.jpg",
     gradient: "from-teal-900 via-emerald-800 to-slate-900",
     keywords: ["পাহাড়", "পর্বত", "hill", "mountain", "নীলগিরি", "নীলাচল", "সাজেক", "চিম্বুক"],
   },
@@ -99,7 +99,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "বন ও বন্যপ্রাণী",
     subtitle_en: "Mangroves, parks & wildlife",
     subtitle_bn: "ম্যানগ্রোভ বন, সাফারি ও ইকোপার্ক",
-    image: "/images/KHU-01_Sundarbans.jpg",
+    image: "/images/category_forests_wildlife.jpg",
     gradient: "from-emerald-900 via-green-800 to-teal-950",
     keywords: ["বন", "সুন্দরবন", "পার্ক", "অরণ্য", "forest", "wildlife", "উদ্যান", "বন্যপ্রাণী", "রাতারগুল"],
   },
@@ -110,7 +110,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "ঐতিহাসিক স্থান",
     subtitle_en: "Forts, mosques & heritage landmarks",
     subtitle_bn: "কেল্লা, ঐতিহাসিক মসজিদ ও স্মৃতি",
-    image: "/images/DHK-01_Lalbagh_Fort.jpg",
+    image: "/images/category_historical_sites.jpg",
     gradient: "from-amber-900 via-orange-900 to-stone-950",
     keywords: ["ঐতিহাসিক", "দুর্গ", "কেল্লা", "স্মৃতিসৌধ", "মসজিদ", "মন্দির", "মাজার", "historic"],
   },
@@ -121,7 +121,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "প্রত্নতাত্ত্বিক স্থান",
     subtitle_en: "Ancient ruins & civilization relics",
     subtitle_bn: "প্রাচীন ধ্বংসাবশেষ ও প্রত্নস্থল",
-    image: "/images/BOG-01_Mahasthangarh.jpg",
+    image: "/images/category_archaeological_sites.jpg",
     gradient: "from-stone-900 via-amber-900 to-orange-950",
     keywords: ["প্রত্ন", "বিহার", "মহাস্থান", "পাহাড়পুর", "archaeological", "ruins", "প্রাচীন"],
   },
@@ -132,7 +132,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "নদী ও হ্রদ",
     subtitle_en: "Scenic rivers, haors & tranquil lakes",
     subtitle_bn: "নদী, হাওর, বিল ও প্রাকৃতিক হ্রদ",
-    image: "/images/KIS-02_Nikli_Haor_Mithamain_Road.jpg",
+    image: "/images/category_rivers_lakes.jpg",
     gradient: "from-cyan-900 via-blue-900 to-slate-950",
     keywords: ["নদী", "হ্রদ", "লেক", "হাওর", "বিল", "river", "lake", "haor"],
   },
@@ -143,7 +143,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "ঝর্ণা ও জলপ্রপাত",
     subtitle_en: "Cascading streams & crystal springs",
     subtitle_bn: "পাহাড়ি ঝর্ণা ও স্বচ্ছ জলপ্রপাত",
-    image: "",
+    image: "/images/category_waterfalls_springs.jpg",
     gradient: "from-blue-900 via-cyan-800 to-teal-950",
     keywords: ["ঝর্ণা", "জলপ্রপাত", "waterfall", "spring", "মাধবকুণ্ড", "হামহাম", "নাফাখুম"],
   },
@@ -154,7 +154,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "চা বাগান ও উপত্যকা",
     subtitle_en: "Rolling green estates & lush valleys",
     subtitle_bn: "সবুজ চা বাগান ও পাহাড়ি উপত্যকা",
-    image: "",
+    image: "/images/category_tea_gardens_valleys.jpg",
     gradient: "from-green-900 via-emerald-800 to-lime-950",
     keywords: ["চা", "বাগান", "উপত্যকা", "tea", "valley", "শ্রীমঙ্গল", "লাউয়াছড়া"],
   },
@@ -165,7 +165,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "দ্বীপ ও উপকূল",
     subtitle_en: "Coral islands & tidal estuaries",
     subtitle_bn: "প্রবাল দ্বীপ, চর ও সামুদ্রিক উপকূল",
-    image: "",
+    image: "/images/category_islands_coast.jpg",
     gradient: "from-cyan-950 via-sky-900 to-emerald-950",
     keywords: ["দ্বীপ", "চর", "island", "সেন্ট মার্টিন", "নিঝুম", "মহেশখালী"],
   },
@@ -176,7 +176,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "রাজবাড়ী ও জাদুঘর",
     subtitle_en: "Zamindar houses, palaces & galleries",
     subtitle_bn: "জমিদার বাড়ি, প্রাসাদ ও জাদুঘর",
-    image: "",
+    image: "/images/category_palaces_museums.jpg",
     gradient: "from-purple-950 via-indigo-900 to-slate-950",
     keywords: ["জমিদার", "রাজবাড়ী", "প্রাসাদ", "জাদুঘর", "museum", "palace", "তাজহাট", "আহসান"],
   },
@@ -717,7 +717,7 @@ export default function HomePage() {
                           src={cat.image}
                           alt={cat.title_en}
                           loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-500 group-hover:scale-105"
+                          className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105"
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).style.display = "none";
                           }}
