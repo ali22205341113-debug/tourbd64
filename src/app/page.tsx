@@ -218,8 +218,10 @@ const SEASONAL_PICKS = [
     desc_bn: "শান্ত আবহাওয়া ও পরিষ্কার আকাশে কক্সবাজার, কুয়াকাটা, সুন্দরবন এবং প্রাচীন প্রত্নস্থল ঘুরে দেখার আদর্শ সময়।",
     desc_en: "Crisp weather and clear skies make winter ideal for Cox's Bazar, Kuakata, the Sundarbans, and heritage landmarks.",
     query: "সৈকত",
-    accent: "border-sky-200 bg-sky-50/70 text-sky-950",
-    btn: "bg-sky-700 hover:bg-sky-800 text-white",
+    image: "/images/KHU-01_Sundarbans.jpg",
+    localFallback: "/images/COX-01_Cox_s_Bazar_Sea_Beach_Himchari.jpg",
+    gradient: "from-sky-950 via-cyan-900 to-slate-950",
+    btn: "bg-emerald-500 hover:bg-emerald-400 text-slate-950",
   },
   {
     badge_bn: "বর্ষা ও শরৎ (জুন–সেপ্টেম্বর)",
@@ -229,8 +231,10 @@ const SEASONAL_PICKS = [
     desc_bn: "বর্ষায় হাওরের বিশাল জলরাশি, পাহাড়ি ঝর্ণার কলতান এবং সবুজ চা বাগানের রূপ থাকে সবচেয়ে জীবন্ত।",
     desc_en: "Monsoon brings flooded haors, roaring hill waterfalls, and vibrant green tea gardens to life.",
     query: "হাওর",
-    accent: "border-emerald-200 bg-emerald-50/70 text-emerald-950",
-    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
+    image: "/images/SUN-01_Tanguar_Haor.jpg",
+    localFallback: "/images/KIS-02_Nikli_Haor_Mithamain_Road.jpg",
+    gradient: "from-emerald-950 via-teal-900 to-slate-950",
+    btn: "bg-emerald-500 hover:bg-emerald-400 text-slate-950",
   },
 ];
 
@@ -1394,6 +1398,7 @@ export default function HomePage() {
     </div>
   );
 }
+
 
 
 
