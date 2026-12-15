@@ -139,8 +139,8 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "প্রত্নতাত্ত্বিক স্থান",
     subtitle_en: "Ancient ruins & civilization relics",
     subtitle_bn: "প্রাচীন ধ্বংসাবশেষ ও প্রত্নস্থল",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Leptis_Magna_Forum_Severianum.jpg/1280px-Leptis_Magna_Forum_Severianum.jpg",
-    localFallback: "/images/BOG-01_Mahasthangarh.jpg",
+    image: "/images/BOG-01_Mahasthangarh.jpg",
+    localFallback: "/images/NAO-01_Somapura_Mahavihara.jpg",
     gradient: "from-stone-900 via-amber-900 to-orange-950",
     keywords: ["প্রত্ন", "বিহার", "মহাস্থান", "পাহাড়পুর", "archaeological", "ruins", "প্রাচীন"],
   },
@@ -151,8 +151,8 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "নদী ও হ্রদ",
     subtitle_en: "Scenic rivers, haors & tranquil lakes",
     subtitle_bn: "নদী, হাওর, বিল ও প্রাকৃতিক হ্রদ",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    localFallback: "/images/KIS-02_Nikli_Haor_Mithamain_Road.jpg",
+    image: "/images/KIS-02_Nikli_Haor_Mithamain_Road.jpg",
+    localFallback: "/images/SUN-01_Tanguar_Haor.jpg",
     gradient: "from-cyan-900 via-blue-900 to-slate-950",
     keywords: ["নদী", "হ্রদ", "লেক", "হাওর", "বিল", "river", "lake", "haor"],
   },
@@ -176,8 +176,8 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "চা বাগান ও উপত্যকা",
     subtitle_en: "Rolling green estates & lush valleys",
     subtitle_bn: "সবুজ চা বাগান ও পাহাড়ি উপত্যকা",
-    image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
-    localFallback: "/images/SYL-01_Tea_Gardens.jpg",
+    image: "/images/SYL-04_Jaintiapur_Rajbari_Malnicherra_Tea_.jpg",
+    localFallback: "/images/MOU-01_Lawachara_National_Park.jpg",
     gradient: "from-green-900 via-emerald-800 to-lime-950",
     keywords: ["চা", "বাগান", "উপত্যকা", "tea", "valley", "শ্রীমঙ্গল", "লাউয়াছড়া"],
   },
@@ -1394,6 +1394,7 @@ export default function HomePage() {
     </div>
   );
 }
+
 
 
 
