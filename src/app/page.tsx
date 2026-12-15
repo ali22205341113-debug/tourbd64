@@ -76,9 +76,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "সমুদ্র সৈকত",
     subtitle_en: "Golden sands & coastal waves",
     subtitle_bn: "সোনালি বালুকাবেলা ও উপকূল",
-    image: "/images/COX-02_Saint_Martin_s_Island.jpg",
+    image: "/images/COX-01_Cox_s_Bazar_Sea_Beach_Himchari.jpg",
     gradient: "from-sky-900 via-cyan-800 to-blue-950",
-    keywords: ["সৈকত", "দ্বীপ", "beach", "island", "কুয়াকাটা", "পতেঙ্গা"],
+    keywords: ["সৈকত", "beach", "কুয়াকাটা", "পতেঙ্গা", "কক্সবাজার"],
   },
   {
     id: "hills",
@@ -86,10 +86,10 @@ const ADVENTURE_CATEGORIES = [
     title_en: "Hills & Mountains",
     title_bn: "পাহাড় ও পর্বত",
     subtitle_en: "Misty peaks & highland trails",
-    subtitle_bn: "মেঘের পাহাড়, চূড়া ও ঝর্ণা",
+    subtitle_bn: "মেঘের পাহাড়, চূড়া ও ভিউপয়েন্ট",
     image: "/images/BAN-01_Nilgiri_Nilachal_Chimbuk.jpg",
     gradient: "from-teal-900 via-emerald-800 to-slate-900",
-    keywords: ["পাহাড়", "পর্বত", "ঝর্ণা", "hill", "mountain", "waterfall", "নীলগিরি", "সাজেক"],
+    keywords: ["পাহাড়", "পর্বত", "hill", "mountain", "নীলগিরি", "নীলাচল", "সাজেক", "চিম্বুক"],
   },
   {
     id: "forests",
@@ -97,21 +97,21 @@ const ADVENTURE_CATEGORIES = [
     title_en: "Forests & Wildlife",
     title_bn: "বন ও বন্যপ্রাণী",
     subtitle_en: "Mangroves, parks & wildlife",
-    subtitle_bn: "ম্যানগ্রোভ বন ও বন্যপ্রাণী",
+    subtitle_bn: "ম্যানগ্রোভ বন, সাফারি ও ইকোপার্ক",
     image: "/images/KHU-01_Sundarbans.jpg",
     gradient: "from-emerald-900 via-green-800 to-teal-950",
-    keywords: ["বন", "সুন্দরবন", "পার্ক", "অরণ্য", "forest", "wildlife", "উদ্যান", "বন্যপ্রাণী"],
+    keywords: ["বন", "সুন্দরবন", "পার্ক", "অরণ্য", "forest", "wildlife", "উদ্যান", "বন্যপ্রাণী", "রাতারগুল"],
   },
   {
     id: "historical",
     icon: "🏛️",
     title_en: "Historical Sites",
     title_bn: "ঐতিহাসিক স্থান",
-    subtitle_en: "Forts, palaces & heritage landmarks",
-    subtitle_bn: "কেল্লা, রাজবাড়ী ও ঐতিহাসিক নিদর্শন",
+    subtitle_en: "Forts, mosques & heritage landmarks",
+    subtitle_bn: "কেল্লা, ঐতিহাসিক মসজিদ ও স্মৃতি",
     image: "/images/DHK-01_Lalbagh_Fort.jpg",
     gradient: "from-amber-900 via-orange-900 to-stone-950",
-    keywords: ["ঐতিহাসিক", "দুর্গ", "কেল্লা", "জমিদার", "রাজবাড়ী", "স্মৃতিসৌধ", "জাদুঘর", "মসজিদ", "মন্দির"],
+    keywords: ["ঐতিহাসিক", "দুর্গ", "কেল্লা", "স্মৃতিসৌধ", "মসজিদ", "মন্দির", "মাজার", "historic"],
   },
   {
     id: "archaeological",
@@ -130,10 +130,54 @@ const ADVENTURE_CATEGORIES = [
     title_en: "Rivers & Lakes",
     title_bn: "নদী ও হ্রদ",
     subtitle_en: "Scenic rivers, haors & tranquil lakes",
-    subtitle_bn: "নদী, হাওর ও প্রাকৃতিক হ্রদ",
+    subtitle_bn: "নদী, হাওর, বিল ও প্রাকৃতিক হ্রদ",
     image: "/images/KIS-02_Nikli_Haor_Mithamain_Road.jpg",
     gradient: "from-cyan-900 via-blue-900 to-slate-950",
     keywords: ["নদী", "হ্রদ", "লেক", "হাওর", "বিল", "river", "lake", "haor"],
+  },
+  {
+    id: "waterfalls",
+    icon: "💧",
+    title_en: "Waterfalls & Springs",
+    title_bn: "ঝর্ণা ও জলপ্রপাত",
+    subtitle_en: "Cascading streams & crystal springs",
+    subtitle_bn: "পাহাড়ি ঝর্ণা ও স্বচ্ছ জলপ্রপাত",
+    image: "/images/BAN-02_Boga_Lake_Nilgiri.jpg",
+    gradient: "from-blue-900 via-cyan-800 to-teal-950",
+    keywords: ["ঝর্ণা", "জলপ্রপাত", "waterfall", "spring", "মাধবকুণ্ড", "হামহাম", "নাফাখুম"],
+  },
+  {
+    id: "tea_gardens",
+    icon: "🍃",
+    title_en: "Tea Gardens & Valleys",
+    title_bn: "চা বাগান ও উপত্যকা",
+    subtitle_en: "Rolling green estates & lush valleys",
+    subtitle_bn: "সবুজ চা বাগান ও পাহাড়ি উপত্যকা",
+    image: "/images/SYL-01_Ratargul_Swamp_Forest.jpg",
+    gradient: "from-green-900 via-emerald-800 to-lime-950",
+    keywords: ["চা", "বাগান", "উপত্যকা", "tea", "valley", "শ্রীমঙ্গল", "লাউয়াছড়া"],
+  },
+  {
+    id: "islands",
+    icon: "🏝️",
+    title_en: "Islands & Coast",
+    title_bn: "দ্বীপ ও উপকূল",
+    subtitle_en: "Coral islands & tidal estuaries",
+    subtitle_bn: "প্রবাল দ্বীপ, চর ও সামুদ্রিক উপকূল",
+    image: "/images/COX-02_Saint_Martin_s_Island.jpg",
+    gradient: "from-cyan-950 via-sky-900 to-emerald-950",
+    keywords: ["দ্বীপ", "চর", "island", "সেন্ট মার্টিন", "নিঝুম", "মহেশখালী"],
+  },
+  {
+    id: "palaces_museums",
+    icon: "🏰",
+    title_en: "Palaces & Museums",
+    title_bn: "রাজবাড়ী ও জাদুঘর",
+    subtitle_en: "Zamindar houses, palaces & galleries",
+    subtitle_bn: "জমিদার বাড়ি, প্রাসাদ ও জাদুঘর",
+    image: "/images/RAJ-01_Varendra_Research_Museum.jpg",
+    gradient: "from-purple-950 via-indigo-900 to-slate-950",
+    keywords: ["জমিদার", "রাজবাড়ী", "প্রাসাদ", "জাদুঘর", "museum", "palace", "তাজহাট", "আহসান"],
   },
 ];
 
@@ -427,7 +471,7 @@ export default function HomePage() {
           {!active && (
             <nav className="hidden items-center gap-6 text-xs font-semibold text-slate-600 md:flex">
               <button onClick={scrollToCategories} className="hover:text-emerald-700">
-                {lang === "bn" ? "ক্যাটাগরি" : "Categories"}
+                {lang === "bn" ? "ক্যাটাগরি (১০)" : "Categories (10)"}
               </button>
               <button onClick={scrollToDirectory} className="hover:text-emerald-700">
                 {lang === "bn" ? "৬৪ জেলা" : "Destinations"}
@@ -517,7 +561,7 @@ export default function HomePage() {
                       onClick={scrollToCategories}
                       className="rounded-2xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-400"
                     >
-                      {lang === "bn" ? "Explore by Category ↓" : "Explore by Category ↓"}
+                      {lang === "bn" ? "Explore by Category (১০) ↓" : "Explore by Category (10) ↓"}
                     </button>
                     <button
                       onClick={() => openDistrict(currentSlide.districtId)}
@@ -641,11 +685,14 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 2. Explore by Category — Find your perfect kind of adventure (6 Categories) */}
+          {/* 2. Explore by Category — Find your perfect kind of adventure (10 Categories) */}
           <section ref={categoryRef} className="border-b border-slate-200 bg-white py-14">
             <div className="mx-auto max-w-7xl px-4">
               <div className="mx-auto max-w-2xl text-center">
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800">
+                  {lang === "bn" ? "মোট ১০টি ক্যাটাগরি" : "10 Adventure Categories"}
+                </span>
+                <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                   Explore by Category
                 </h2>
                 <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -653,7 +700,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 {ADVENTURE_CATEGORIES.map((cat) => {
                   const isSelected = adventureFilter === cat.id;
                   const count = categoryCounts[cat.id] || 0;
@@ -665,7 +712,7 @@ export default function HomePage() {
                         setDivFilter("ALL");
                         scrollToDirectory();
                       }}
-                      className={`group relative h-60 overflow-hidden rounded-3xl bg-gradient-to-br ${cat.gradient} text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                      className={`group relative h-56 overflow-hidden rounded-3xl bg-gradient-to-br ${cat.gradient} text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
                         isSelected ? "ring-4 ring-emerald-500 ring-offset-2" : ""
                       }`}
                     >
@@ -673,30 +720,33 @@ export default function HomePage() {
                         src={cat.image}
                         alt={cat.title_en}
                         loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
+                        className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).style.display = "none";
                         }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-slate-950/15" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/20" />
 
-                      <div className="relative flex items-center justify-between p-5">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-xl backdrop-blur-md">
+                      <div className="relative flex items-center justify-between p-4">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-lg backdrop-blur-md">
                           {cat.icon}
                         </span>
-                        <span className="rounded-full border border-white/20 bg-black/40 px-3 py-1 text-xs font-bold text-emerald-300 backdrop-blur-md">
+                        <span className="rounded-full border border-white/20 bg-black/45 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 backdrop-blur-md">
                           {lang === "bn" ? `${count}টি স্পট` : `${count} Spots`}
                         </span>
                       </div>
 
-                      <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                        <h3 className="text-xl font-extrabold tracking-tight transition-colors group-hover:text-emerald-300">
+                      <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                        <h3 className="text-base font-extrabold leading-snug tracking-tight transition-colors group-hover:text-emerald-300">
                           {cat.title_en}
                         </h3>
-                        <p className="mt-0.5 text-xs font-medium text-emerald-200/90">
-                          {cat.title_bn} • {lang === "bn" ? cat.subtitle_bn : cat.subtitle_en}
+                        <p className="mt-0.5 text-[11px] font-medium text-emerald-200/90">
+                          {cat.title_bn}
                         </p>
-                        <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                        <p className="mt-1 line-clamp-1 text-[11px] text-slate-300/85">
+                          {lang === "bn" ? cat.subtitle_bn : cat.subtitle_en}
+                        </p>
+                        <div className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300">
                           <span>
                             {isSelected
                               ? lang === "bn"
