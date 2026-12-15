@@ -806,38 +806,51 @@ export default function HomePage() {
 
           <section id="seasonal-picks" className="border-b border-slate-200 bg-slate-50 py-12">
             <div className="mx-auto max-w-7xl px-4">
-              <div className="mb-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                  {lang === "bn" ? "ঋতুভিত্তিক ভ্রমণ পরামর্শ" : "Seasonal Travel Picks"}
-                </span>
-                <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
-                  {lang === "bn" ? "কোন ঋতুতে কোথায় ঘুরবেন?" : "Best Destinations by Season"}
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {SEASONAL_PICKS.map((pick, idx) => (
-                  <div key={idx} className={`rounded-3xl border p-6 shadow-sm ${pick.accent}`}>
-                    <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-bold">
-                      {lang === "bn" ? pick.badge_bn : pick.badge_en}
-                    </span>
-                    <h3 className="mt-3 text-xl font-extrabold">
-                      {lang === "bn" ? pick.title_bn : pick.title_en}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed opacity-90 sm:text-sm">
-                      {lang === "bn" ? pick.desc_bn : pick.desc_en}
-                    </p>
-                    <button
-                      onClick={() => {
-                        setQ(pick.query);
-                        setDivFilter("ALL");
-                        setAdventureFilter(null);
-                        scrollToDirectory();
+                  <div
+                    key={idx}
+                    className={`group relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br ${pick.gradient} p-6 text-white shadow-md transition hover:shadow-xl`}
+                  >
+                    <img
+                      src={pick.image}
+                      alt={lang === "bn" ? pick.title_bn : pick.title_en}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        const img = e.currentTarget as HTMLImageElement;
+                        if (img.dataset.fallbackApplied) {
+                          img.style.display = "none";
+                          return;
+                        }
+                        img.dataset.fallbackApplied = "1";
+                        img.src = pick.localFallback;
                       }}
-                      className={`mt-4 rounded-xl px-4 py-2 text-xs font-bold transition ${pick.btn}`}
-                    >
-                      {lang === "bn" ? "সংশ্লিষ্ট গন্তব্য দেখুন →" : "Browse Matching Places →"}
-                    </button>
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/25" />
+
+                    <div className="relative z-10">
+                      <span className="inline-block rounded-full border border-white/20 bg-white/15 px-3 py-1 text-xs font-bold text-emerald-200 backdrop-blur-md">
+                        {lang === "bn" ? pick.badge_bn : pick.badge_en}
+                      </span>
+                      <h3 className="mt-3 text-xl font-extrabold text-white">
+                        {lang === "bn" ? pick.title_bn : pick.title_en}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-200 sm:text-sm">
+                        {lang === "bn" ? pick.desc_bn : pick.desc_en}
+                      </p>
+                      <button
+                        onClick={() => {
+                          setQ(pick.query);
+                          setDivFilter("ALL");
+                          setAdventureFilter(null);
+                          scrollToDirectory();
+                        }}
+                        className={`mt-4 rounded-xl px-4 py-2 text-xs font-bold transition ${pick.btn}`}
+                      >
+                        {lang === "bn" ? "সংশ্লিষ্ট গন্তব্য দেখুন →" : "Browse Matching Places →"}
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1398,6 +1411,7 @@ export default function HomePage() {
     </div>
   );
 }
+
 
 
 
