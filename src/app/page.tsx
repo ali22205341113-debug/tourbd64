@@ -68,7 +68,7 @@ const HERO_SLIDES = [
   },
 ];
 
-// প্রতিটি ক্যাটাগরির নিজস্ব নির্ভুল কভার ইমেজ (কোনো ক্রস-ক্যাটাগরি ছবি নেই)
+// প্রতিটি ক্যাটাগরির নিজস্ব থিম অনুযায়ী নির্ভুল ইমেজ সেটআপ
 const ADVENTURE_CATEGORIES = [
   {
     id: "beaches",
@@ -143,7 +143,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "ঝর্ণা ও জলপ্রপাত",
     subtitle_en: "Cascading streams & crystal springs",
     subtitle_bn: "পাহাড়ি ঝর্ণা ও স্বচ্ছ জলপ্রপাত",
-    image: "/images/BAN-02_Boga_Lake_Nilgiri.jpg",
+    image: "",
     gradient: "from-blue-900 via-cyan-800 to-teal-950",
     keywords: ["ঝর্ণা", "জলপ্রপাত", "waterfall", "spring", "মাধবকুণ্ড", "হামহাম", "নাফাখুম"],
   },
@@ -154,7 +154,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "চা বাগান ও উপত্যকা",
     subtitle_en: "Rolling green estates & lush valleys",
     subtitle_bn: "সবুজ চা বাগান ও পাহাড়ি উপত্যকা",
-    image: "/images/SYL-01_Ratargul_Swamp_Forest.jpg",
+    image: "",
     gradient: "from-green-900 via-emerald-800 to-lime-950",
     keywords: ["চা", "বাগান", "উপত্যকা", "tea", "valley", "শ্রীমঙ্গল", "লাউয়াছড়া"],
   },
@@ -165,7 +165,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "দ্বীপ ও উপকূল",
     subtitle_en: "Coral islands & tidal estuaries",
     subtitle_bn: "প্রবাল দ্বীপ, চর ও সামুদ্রিক উপকূল",
-    image: "/images/COX-02_Saint_Martin_s_Island.jpg",
+    image: "",
     gradient: "from-cyan-950 via-sky-900 to-emerald-950",
     keywords: ["দ্বীপ", "চর", "island", "সেন্ট মার্টিন", "নিঝুম", "মহেশখালী"],
   },
@@ -176,7 +176,7 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "রাজবাড়ী ও জাদুঘর",
     subtitle_en: "Zamindar houses, palaces & galleries",
     subtitle_bn: "জমিদার বাড়ি, প্রাসাদ ও জাদুঘর",
-    image: "/images/RAJ-01_Varendra_Research_Museum.jpg",
+    image: "",
     gradient: "from-purple-950 via-indigo-900 to-slate-950",
     keywords: ["জমিদার", "রাজবাড়ী", "প্রাসাদ", "জাদুঘর", "museum", "palace", "তাজহাট", "আহসান"],
   },
@@ -510,7 +510,6 @@ export default function HomePage() {
 
       {!active && (
         <>
-          {/* 1. Full-Bleed Scenic Hero Cover */}
           <section className={`relative overflow-hidden bg-gradient-to-br ${currentSlide.fallbackGradient} text-white`}>
             <img
               key={currentSlide.image}
@@ -637,7 +636,6 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 1B. Quick Search & Trending Destinations Strip */}
           <section className="border-b border-slate-200 bg-slate-100/90 py-5">
             <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="relative w-full lg:max-w-md">
@@ -684,7 +682,6 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 2. Explore by Category — Find your perfect kind of adventure (10 Categories) */}
           <section ref={categoryRef} className="border-b border-slate-200 bg-white py-14">
             <div className="mx-auto max-w-7xl px-4">
               <div className="mx-auto max-w-2xl text-center">
@@ -715,15 +712,17 @@ export default function HomePage() {
                         isSelected ? "ring-4 ring-emerald-500 ring-offset-2" : ""
                       }`}
                     >
-                      <img
-                        src={cat.image}
-                        alt={cat.title_en}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-500 group-hover:scale-105"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).style.display = "none";
-                        }}
-                      />
+                      {cat.image && (
+                        <img
+                          src={cat.image}
+                          alt={cat.title_en}
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-500 group-hover:scale-105"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = "none";
+                          }}
+                        />
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/20" />
 
                       <div className="relative flex items-center justify-between p-4">
@@ -764,7 +763,6 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 2B. Seasonal Highlights Section */}
           <section id="seasonal-picks" className="border-b border-slate-200 bg-slate-50 py-12">
             <div className="mx-auto max-w-7xl px-4">
               <div className="mb-6">
@@ -805,7 +803,6 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 3. Interactive 8 Divisions & 64 Districts Directory */}
           <section ref={directoryRef} className="mx-auto max-w-7xl px-4 py-12">
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 md:flex-row md:items-center">
@@ -991,7 +988,6 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 4. Travel FAQs Section */}
           <section id="travel-faq" className="mx-auto max-w-4xl px-4 py-10">
             <div className="text-center">
               <h2 className="text-2xl font-extrabold text-slate-900">
@@ -1026,7 +1022,6 @@ export default function HomePage() {
         </>
       )}
 
-      {/* SINGLE DISTRICT DETAILED VIEW */}
       {active && (
         <main className="mx-auto max-w-7xl px-4 py-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
