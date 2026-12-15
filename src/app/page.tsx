@@ -15,7 +15,9 @@ const HERO_SLIDES = [
     title_en: "Cox's Bazar Sea Beach",
     desc_bn: "বঙ্গোপসাগরের কোলঘেঁষে ১২০ কিলোমিটার দীর্ঘ পৃথিবীর বৃহত্তম অবিচ্ছিন্ন প্রাকৃতিক বালুকাময় সমুদ্র সৈকত।",
     desc_en: "Home to the world's longest unbroken natural sea beach stretching 120 km along the Bay of Bengal.",
-    image: "/images/COX-01_Cox_s_Bazar_Sea_Beach_Himchari.jpg",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80",
+    localFallback: "/images/COX-01_Cox_s_Bazar_Sea_Beach_Himchari.jpg",
     fallbackGradient: "from-sky-950 via-cyan-900 to-teal-900",
   },
   {
@@ -27,7 +29,9 @@ const HERO_SLIDES = [
     title_en: "The Sundarbans Mangrove Forest",
     desc_bn: "রয়্যাল বেঙ্গল টাইগার ও চিত্রা হরিণের আবাসস্থল—বিশ্বের বৃহত্তম একক ম্যানগ্রোভ বন ও ইউনেস্কো বিশ্ব ঐতিহ্য।",
     desc_en: "The world's largest mangrove forest, UNESCO World Heritage site, and home to the Royal Bengal Tiger.",
-    image: "/images/KHU-01_Sundarbans.jpg",
+    image:
+      "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80",
+    localFallback: "/images/KHU-01_Sundarbans.jpg",
     fallbackGradient: "from-emerald-950 via-teal-900 to-green-950",
   },
   {
@@ -39,7 +43,9 @@ const HERO_SLIDES = [
     title_en: "Nilgiri & Bandarban Hills",
     desc_bn: "মেঘের ভেলা, সবুজ পাহাড়ি চূড়া, ঝর্ণা এবং বৈচিত্র্যময় ক্ষুদ্র নৃগোষ্ঠীর সংস্কৃতির অনন্য মিলনস্থল।",
     desc_en: "Mist-covered mountain peaks, scenic waterfalls, and vibrant indigenous hill cultures.",
-    image: "/images/BAN-01_Nilgiri_Nilachal_Chimbuk.jpg",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80",
+    localFallback: "/images/BAN-01_Nilgiri_Nilachal_Chimbuk.jpg",
     fallbackGradient: "from-slate-900 via-emerald-950 to-teal-900",
   },
   {
@@ -51,7 +57,9 @@ const HERO_SLIDES = [
     title_en: "Lalbagh Fort, Old Dhaka",
     desc_bn: "সপ্তদশ শতাব্দীতে নির্মিত মুঘল স্থাপত্যের অনন্য নিদর্শন ও পরীবিবির মাজার কমপ্লেক্স।",
     desc_en: "A stunning 17th-century Mughal fort complex showcasing timeless architecture in Old Dhaka.",
-    image: "/images/DHK-01_Lalbagh_Fort.jpg",
+    image:
+      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+    localFallback: "/images/DHK-01_Lalbagh_Fort.jpg",
     fallbackGradient: "from-amber-950 via-stone-900 to-teal-950",
   },
   {
@@ -63,12 +71,14 @@ const HERO_SLIDES = [
     title_en: "Mahasthangarh, Bogura",
     desc_bn: "খ্রিস্টপূর্ব তৃতীয় শতাব্দীর প্রাচীন পুণ্ড্রনগরের ধ্বংসাবশেষ—বাংলাদেশের প্রাচীনতম প্রত্নতাত্ত্বিক নগরী।",
     desc_en: "The oldest known archaeological city in Bangladesh, dating back to the 3rd century BC.",
-    image: "/images/BOG-01_Mahasthangarh.jpg",
+    image:
+      "https://images.unsplash.com/photo-1590076630512-4814634540bd?auto=format&fit=crop&w=1600&q=80",
+    localFallback: "/images/BOG-01_Mahasthangarh.jpg",
     fallbackGradient: "from-orange-950 via-amber-900 to-stone-900",
   },
 ];
 
-// প্রতিটি ক্যাটাগরির নিজস্ব থিম ও নির্ভুল ব্যাকগ্রাউন্ড ছবি
+// প্রতিটি ক্যাটাগরির নিজস্ব থিম ও বাস্তব ব্যাকগ্রাউন্ড ছবি
 const ADVENTURE_CATEGORIES = [
   {
     id: "beaches",
@@ -77,7 +87,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "সমুদ্র সৈকত",
     subtitle_en: "Golden sands & coastal waves",
     subtitle_bn: "সোনালি বালুকাবেলা ও উপকূল",
-    image: "/images/category_beaches.jpg",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_beaches.jpg",
     gradient: "from-sky-900 via-cyan-800 to-blue-950",
     keywords: ["সৈকত", "beach", "কুয়াকাটা", "পতেঙ্গা", "কক্সবাজার"],
   },
@@ -88,7 +100,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "পাহাড় ও পর্বত",
     subtitle_en: "Misty peaks & highland trails",
     subtitle_bn: "মেঘের পাহাড়, চূড়া ও ভিউপয়েন্ট",
-    image: "/images/category_hills_mountains.jpg",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_hills_mountains.jpg",
     gradient: "from-teal-900 via-emerald-800 to-slate-900",
     keywords: ["পাহাড়", "পর্বত", "hill", "mountain", "নীলগিরি", "নীলাচল", "সাজেক", "চিম্বুক"],
   },
@@ -99,7 +113,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "বন ও বন্যপ্রাণী",
     subtitle_en: "Mangroves, parks & wildlife",
     subtitle_bn: "ম্যানগ্রোভ বন, সাফারি ও ইকোপার্ক",
-    image: "/images/category_forests_wildlife.jpg",
+    image:
+      "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_forests_wildlife.jpg",
     gradient: "from-emerald-900 via-green-800 to-teal-950",
     keywords: ["বন", "সুন্দরবন", "পার্ক", "অরণ্য", "forest", "wildlife", "উদ্যান", "বন্যপ্রাণী", "রাতারগুল"],
   },
@@ -110,7 +126,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "ঐতিহাসিক স্থান",
     subtitle_en: "Forts, mosques & heritage landmarks",
     subtitle_bn: "কেল্লা, ঐতিহাসিক মসজিদ ও স্মৃতি",
-    image: "/images/category_historical_sites.jpg",
+    image:
+      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_historical_sites.jpg",
     gradient: "from-amber-900 via-orange-900 to-stone-950",
     keywords: ["ঐতিহাসিক", "দুর্গ", "কেল্লা", "স্মৃতিসৌধ", "মসজিদ", "মন্দির", "মাজার", "historic"],
   },
@@ -121,7 +139,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "প্রত্নতাত্ত্বিক স্থান",
     subtitle_en: "Ancient ruins & civilization relics",
     subtitle_bn: "প্রাচীন ধ্বংসাবশেষ ও প্রত্নস্থল",
-    image: "/images/category_archaeological_sites.jpg",
+    image:
+      "https://images.unsplash.com/photo-1590076630512-4814634540bd?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_archaeological_sites.jpg",
     gradient: "from-stone-900 via-amber-900 to-orange-950",
     keywords: ["প্রত্ন", "বিহার", "মহাস্থান", "পাহাড়পুর", "archaeological", "ruins", "প্রাচীন"],
   },
@@ -132,7 +152,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "নদী ও হ্রদ",
     subtitle_en: "Scenic rivers, haors & tranquil lakes",
     subtitle_bn: "নদী, হাওর, বিল ও প্রাকৃতিক হ্রদ",
-    image: "/images/category_rivers_lakes.jpg",
+    image:
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_rivers_lakes.jpg",
     gradient: "from-cyan-900 via-blue-900 to-slate-950",
     keywords: ["নদী", "হ্রদ", "লেক", "হাওর", "বিল", "river", "lake", "haor"],
   },
@@ -143,7 +165,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "ঝর্ণা ও জলপ্রপাত",
     subtitle_en: "Cascading streams & crystal springs",
     subtitle_bn: "পাহাড়ি ঝর্ণা ও স্বচ্ছ জলপ্রপাত",
-    image: "/images/category_waterfalls_springs.jpg",
+    image:
+      "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_waterfalls_springs.jpg",
     gradient: "from-blue-900 via-cyan-800 to-teal-950",
     keywords: ["ঝর্ণা", "জলপ্রপাত", "waterfall", "spring", "মাধবকুণ্ড", "হামহাম", "নাফাখুম"],
   },
@@ -154,7 +178,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "চা বাগান ও উপত্যকা",
     subtitle_en: "Rolling green estates & lush valleys",
     subtitle_bn: "সবুজ চা বাগান ও পাহাড়ি উপত্যকা",
-    image: "/images/category_tea_gardens_valleys.jpg",
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_tea_gardens_valleys.jpg",
     gradient: "from-green-900 via-emerald-800 to-lime-950",
     keywords: ["চা", "বাগান", "উপত্যকা", "tea", "valley", "শ্রীমঙ্গল", "লাউয়াছড়া"],
   },
@@ -165,7 +191,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "দ্বীপ ও উপকূল",
     subtitle_en: "Coral islands & tidal estuaries",
     subtitle_bn: "প্রবাল দ্বীপ, চর ও সামুদ্রিক উপকূল",
-    image: "/images/category_islands_coast.jpg",
+    image:
+      "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_islands_coast.jpg",
     gradient: "from-cyan-950 via-sky-900 to-emerald-950",
     keywords: ["দ্বীপ", "চর", "island", "সেন্ট মার্টিন", "নিঝুম", "মহেশখালী"],
   },
@@ -176,7 +204,9 @@ const ADVENTURE_CATEGORIES = [
     title_bn: "রাজবাড়ী ও জাদুঘর",
     subtitle_en: "Zamindar houses, palaces & galleries",
     subtitle_bn: "জমিদার বাড়ি, প্রাসাদ ও জাদুঘর",
-    image: "/images/category_palaces_museums.jpg",
+    image:
+      "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=80",
+    localFallback: "/images/category_palaces_museums.jpg",
     gradient: "from-purple-950 via-indigo-900 to-slate-950",
     keywords: ["জমিদার", "রাজবাড়ী", "প্রাসাদ", "জাদুঘর", "museum", "palace", "তাজহাট", "আহসান"],
   },
@@ -515,12 +545,18 @@ export default function HomePage() {
               key={currentSlide.image}
               src={currentSlide.image}
               alt={lang === "bn" ? currentSlide.title_bn : currentSlide.title_en}
-              className="absolute inset-0 h-full w-full object-cover opacity-45 transition-all duration-700"
+              className="absolute inset-0 h-full w-full object-cover opacity-50 transition-all duration-700"
               onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = "none";
+                const img = e.currentTarget as HTMLImageElement;
+                if (img.dataset.fallbackApplied) {
+                  img.style.display = "none";
+                  return;
+                }
+                img.dataset.fallbackApplied = "1";
+                img.src = currentSlide.localFallback;
               }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-slate-950/25" />
 
             <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-20 lg:py-24">
               <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
@@ -712,18 +748,22 @@ export default function HomePage() {
                         isSelected ? "ring-4 ring-emerald-500 ring-offset-2" : ""
                       }`}
                     >
-                      {cat.image && (
-                        <img
-                          src={cat.image}
-                          alt={cat.title_en}
-                          loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = "none";
-                          }}
-                        />
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/20" />
+                      <img
+                        src={cat.image}
+                        alt={cat.title_en}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105"
+                        onError={(e) => {
+                          const img = e.currentTarget as HTMLImageElement;
+                          if (img.dataset.fallbackApplied) {
+                            img.style.display = "none";
+                            return;
+                          }
+                          img.dataset.fallbackApplied = "1";
+                          img.src = cat.localFallback;
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/15" />
 
                       <div className="relative flex items-center justify-between p-4">
                         <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-lg backdrop-blur-md">
