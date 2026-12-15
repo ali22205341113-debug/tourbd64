@@ -10,7 +10,7 @@ const HERO_SLIDES = [
     id: "COX-01",
     districtId: 13,
     tag_bn: "সমুদ্র সৈকত",
-    tag_en: "Beaches & Coast",
+    tag_en: "Beaches",
     title_bn: "কক্সবাজার সমুদ্র সৈকত",
     title_en: "Cox's Bazar Sea Beach",
     desc_bn: "বঙ্গোপসাগরের কোলঘেঁষে ১২০ কিলোমিটার দীর্ঘ পৃথিবীর বৃহত্তম অবিচ্ছিন্ন প্রাকৃতিক বালুকাময় সমুদ্র সৈকত।",
@@ -33,7 +33,7 @@ const HERO_SLIDES = [
   {
     id: "BAN-01",
     districtId: 12,
-    tag_bn: "পাহাড় ও মেঘের রাজ্য",
+    tag_bn: "পাহাড় ও পর্বত",
     tag_en: "Hills & Mountains",
     title_bn: "নীলগিরি ও বান্দরবান পাহাড়",
     title_en: "Nilgiri & Bandarban Hills",
@@ -45,8 +45,8 @@ const HERO_SLIDES = [
   {
     id: "DHK-01",
     districtId: 1,
-    tag_bn: "ঐতিহাসিক স্থাপনা",
-    tag_en: "Historical Heritage",
+    tag_bn: "ঐতিহাসিক স্থান",
+    tag_en: "Historical Sites",
     title_bn: "লালবাগ কেল্লা, পুরান ঢাকা",
     title_en: "Lalbagh Fort, Old Dhaka",
     desc_bn: "সপ্তদশ শতাব্দীতে নির্মিত মুঘল স্থাপত্যের অনন্য নিদর্শন ও পরীবিবির মাজার কমপ্লেক্স।",
@@ -57,7 +57,7 @@ const HERO_SLIDES = [
   {
     id: "BOG-01",
     districtId: 23,
-    tag_bn: "প্রত্নতাত্ত্বিক নিদর্শন",
+    tag_bn: "প্রত্নতাত্ত্বিক স্থান",
     tag_en: "Archaeological Sites",
     title_bn: "মহাস্থানগড়, বগুড়া",
     title_en: "Mahasthangarh, Bogura",
@@ -72,70 +72,97 @@ const ADVENTURE_CATEGORIES = [
   {
     id: "beaches",
     icon: "🏖️",
-    title_en: "Beaches & Islands",
-    title_bn: "সমুদ্র সৈকত ও দ্বীপ",
-    subtitle_en: "Golden sands, coral islands & sunsets",
-    subtitle_bn: "সোনালি বালুকাবেলা ও প্রবাল দ্বীপ",
+    title_en: "Beaches",
+    title_bn: "সমুদ্র সৈকত",
+    subtitle_en: "Golden sands & coastal waves",
+    subtitle_bn: "সোনালি বালুকাবেলা ও উপকূল",
     image: "/images/COX-02_Saint_Martin_s_Island.jpg",
     gradient: "from-sky-900 via-cyan-800 to-blue-950",
     keywords: ["সৈকত", "দ্বীপ", "beach", "island", "কুয়াকাটা", "পতেঙ্গা"],
+  },
+  {
+    id: "hills",
+    icon: "⛰️",
+    title_en: "Hills & Mountains",
+    title_bn: "পাহাড় ও পর্বত",
+    subtitle_en: "Misty peaks & highland trails",
+    subtitle_bn: "মেঘের পাহাড়, চূড়া ও ঝর্ণা",
+    image: "/images/BAN-01_Nilgiri_Nilachal_Chimbuk.jpg",
+    gradient: "from-teal-900 via-emerald-800 to-slate-900",
+    keywords: ["পাহাড়", "পর্বত", "ঝর্ণা", "hill", "mountain", "waterfall", "নীলগিরি", "সাজেক"],
   },
   {
     id: "forests",
     icon: "🌿",
     title_en: "Forests & Wildlife",
     title_bn: "বন ও বন্যপ্রাণী",
-    subtitle_en: "Mangroves, national parks & eco-trails",
-    subtitle_bn: "ম্যানগ্রোভ অরণ্য, সাফারি ও ইকোপার্ক",
+    subtitle_en: "Mangroves, parks & wildlife",
+    subtitle_bn: "ম্যানগ্রোভ বন ও বন্যপ্রাণী",
     image: "/images/KHU-01_Sundarbans.jpg",
     gradient: "from-emerald-900 via-green-800 to-teal-950",
-    keywords: ["বন", "সুন্দরবন", "পার্ক", "অরণ্য", "forest", "safari", "উদ্যান"],
+    keywords: ["বন", "সুন্দরবন", "পার্ক", "অরণ্য", "forest", "wildlife", "উদ্যান", "বন্যপ্রাণী"],
   },
   {
-    id: "hills",
-    icon: "⛰️",
-    title_en: "Hills & Waterfalls",
-    title_bn: "পাহাড় ও ঝর্ণা",
-    subtitle_en: "Cloud-kissed peaks, lakes & cascades",
-    subtitle_bn: "মেঘের উপত্যকা, লেক ও প্রাকৃতিক ঝর্ণা",
-    image: "/images/BAN-01_Nilgiri_Nilachal_Chimbuk.jpg",
-    gradient: "from-teal-900 via-emerald-800 to-slate-900",
-    keywords: ["পাহাড়", "ঝর্ণা", "লেক", "গুহা", "hill", "waterfall", "lake", "নীলগিরি"],
-  },
-  {
-    id: "heritage",
+    id: "historical",
     icon: "🏛️",
-    title_en: "Historical & Heritage",
-    title_bn: "ঐতিহাসিক ও প্রত্নতাত্ত্বিক",
-    subtitle_en: "Ancient forts, palaces & UNESCO ruins",
-    subtitle_bn: "প্রাচীন দুর্গ, রাজবাড়ী ও প্রত্ননগরী",
+    title_en: "Historical Sites",
+    title_bn: "ঐতিহাসিক স্থান",
+    subtitle_en: "Forts, palaces & heritage landmarks",
+    subtitle_bn: "কেল্লা, রাজবাড়ী ও ঐতিহাসিক নিদর্শন",
     image: "/images/DHK-01_Lalbagh_Fort.jpg",
     gradient: "from-amber-900 via-orange-900 to-stone-950",
-    keywords: ["ঐতিহাসিক", "দুর্গ", "কেল্লা", "জমিদার", "রাজবাড়ী", "বিহার", "প্রত্ন", "জাদুঘর", "স্মৃতিসৌধ"],
+    keywords: ["ঐতিহাসিক", "দুর্গ", "কেল্লা", "জমিদার", "রাজবাড়ী", "স্মৃতিসৌধ", "জাদুঘর", "মসজিদ", "মন্দির"],
   },
   {
-    id: "religious",
-    icon: "🕌",
-    title_en: "Religious & Spiritual",
-    title_bn: "ধর্মীয় স্থাপনা ও মাজার",
-    subtitle_en: "Historic mosques, temples & shrines",
-    subtitle_bn: "প্রাচীন মসজিদ, মন্দির, গির্জা ও মাজার",
-    image: "/images/BAG-01_Sixty_Dome_Mosque.jpg",
-    gradient: "from-indigo-900 via-purple-900 to-slate-950",
-    keywords: ["মসজিদ", "মন্দির", "মাজার", "গির্জা", "বৌদ্ধ", "mosque", "temple"],
+    id: "archaeological",
+    icon: "🏺",
+    title_en: "Archaeological Sites",
+    title_bn: "প্রত্নতাত্ত্বিক স্থান",
+    subtitle_en: "Ancient ruins & civilization relics",
+    subtitle_bn: "প্রাচীন ধ্বংসাবশেষ ও প্রত্নস্থল",
+    image: "/images/BOG-01_Mahasthangarh.jpg",
+    gradient: "from-stone-900 via-amber-900 to-orange-950",
+    keywords: ["প্রত্ন", "বিহার", "মহাস্থান", "পাহাড়পুর", "archaeological", "ruins", "প্রাচীন"],
   },
   {
     id: "rivers",
-    icon: "🚤",
-    title_en: "Rivers, Haors & Tea",
-    title_bn: "নদী, হাওর ও চা বাগান",
-    subtitle_en: "Backwaters, floating markets & tea estates",
-    subtitle_bn: "বিস্তীর্ণ হাওর, নদী মোহনা ও চা বাগান",
+    icon: "🌊",
+    title_en: "Rivers & Lakes",
+    title_bn: "নদী ও হ্রদ",
+    subtitle_en: "Scenic rivers, haors & tranquil lakes",
+    subtitle_bn: "নদী, হাওর ও প্রাকৃতিক হ্রদ",
     image: "/images/KIS-02_Nikli_Haor_Mithamain_Road.jpg",
-    gradient: "from-cyan-900 via-teal-800 to-emerald-950",
-    keywords: ["নদী", "হাওর", "মোহনা", "চা", "বিল", "haor", "river", "ঘাট"],
+    gradient: "from-cyan-900 via-blue-900 to-slate-950",
+    keywords: ["নদী", "হ্রদ", "লেক", "হাওর", "বিল", "river", "lake", "haor"],
   },
 ];
+
+const SEASONAL_PICKS = [
+  {
+    badge_bn: "শীত ও বসন্ত (অক্টোবর–মার্চ)",
+    badge_en: "Winter & Spring (Oct–Mar)",
+    title_bn: "সমুদ্র সৈকত, সুন্দরবন ও ঐতিহ্য ভ্রমণ",
+    title_en: "Beaches, Sundarbans & Heritage Trails",
+    desc_bn: "শান্ত আবহাওয়া ও পরিষ্কার আকাশে কক্সবাজার, কুয়াকাটা, সুন্দরবন এবং প্রাচীন প্রত্নস্থল ঘুরে দেখার আদর্শ সময়।",
+    desc_en: "Crisp weather and clear skies make winter ideal for Cox's Bazar, Kuakata, the Sundarbans, and heritage landmarks.",
+    query: "সৈকত",
+    accent: "border-sky-200 bg-sky-50/70 text-sky-950",
+    btn: "bg-sky-700 hover:bg-sky-800 text-white",
+  },
+  {
+    badge_bn: "বর্ষা ও শরৎ (জুন–সেপ্টেম্বর)",
+    badge_en: "Monsoon & Autumn (Jun–Sep)",
+    title_bn: "হাওর, সবুজ পাহাড় ও ঝর্ণার সৌন্দর্য",
+    title_en: "Haors, Lush Hills & Flowing Waterfalls",
+    desc_bn: "বর্ষায় হাওরের বিশাল জলরাশি, পাহাড়ি ঝর্ণার কলতান এবং সবুজ চা বাগানের রূপ থাকে সবচেয়ে জীবন্ত।",
+    desc_en: "Monsoon brings flooded haors, roaring hill waterfalls, and vibrant green tea gardens to life.",
+    query: "হাওর",
+    accent: "border-emerald-200 bg-emerald-50/70 text-emerald-950",
+    btn: "bg-emerald-700 hover:bg-emerald-800 text-white",
+  },
+];
+
+const POPULAR_SEARCHES = ["কক্সবাজার", "সুন্দরবন", "বান্দরবান", "সিলেট", "কুয়াকাটা", "ঢাকা", "বগুড়া", "রংপুর"];
 
 const DIVISION_INFO: Record<string, { gradient: string; accent: string; desc_bn: string; desc_en: string }> = {
   "ঢাকা বিভাগ": {
@@ -205,7 +232,7 @@ const FAQS = [
   {
     q_bn: "৬৪ জেলার দর্শনীয় স্থান ও হোটেলের তথ্য কীভাবে খুঁজব?",
     q_en: "How can I find spots and hotels across all 64 districts?",
-    a_bn: "উপরের সার্চ বারে জেলার নাম, দর্শনীয় স্থান বা খাবারের নাম লিখুন অথবা ৮টি বিভাগের যেকোনো একটি নির্বাচন করে কাঙ্ক্ষিত জেলার কার্ডে ক্লিক করুন।",
+    a_bn: "সার্চ বারে জেলার নাম, দর্শনীয় স্থান বা খাবারের নাম লিখুন অথবা ৮টি বিভাগের যেকোনো একটি নির্বাচন করে কাঙ্ক্ষিত জেলার কার্ডে ক্লিক করুন।",
     a_en: "Type any district, spot, or local dish into the search bar, or filter by one of the 8 divisions and click a district card for full transit, spot, and hotel details.",
   },
   {
@@ -375,6 +402,8 @@ export default function HomePage() {
               setSelectedDistrictId(null);
               setCatFilter("ALL");
               setAdventureFilter(null);
+              setQ("");
+              setDivFilter("ALL");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="flex items-center gap-2.5 text-left"
@@ -403,6 +432,9 @@ export default function HomePage() {
               <button onClick={scrollToDirectory} className="hover:text-emerald-700">
                 {lang === "bn" ? "৬৪ জেলা" : "Destinations"}
               </button>
+              <a href="#seasonal-picks" className="hover:text-emerald-700">
+                {lang === "bn" ? "মৌসুমী ভ্রমণ" : "Seasonal"}
+              </a>
               <a href="#travel-faq" className="hover:text-emerald-700">
                 {lang === "bn" ? "ভ্রমণ গাইড ও প্রশ্ন" : "Guides & FAQ"}
               </a>
@@ -485,7 +517,7 @@ export default function HomePage() {
                       onClick={scrollToCategories}
                       className="rounded-2xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-400"
                     >
-                      {lang === "bn" ? "ক্যাটাগরি অনুযায়ী খুঁজুন ↓" : "Explore by Category ↓"}
+                      {lang === "bn" ? "Explore by Category ↓" : "Explore by Category ↓"}
                     </button>
                     <button
                       onClick={() => openDistrict(currentSlide.districtId)}
@@ -497,20 +529,22 @@ export default function HomePage() {
                     </button>
                   </div>
 
-                  <div className="mt-9 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
+                  <div className="mt-9 grid max-w-xl grid-cols-4 gap-3 border-t border-white/15 pt-6">
                     <div>
                       <div className="text-2xl font-extrabold text-white sm:text-3xl">৮</div>
-                      <div className="text-xs text-slate-300">{lang === "bn" ? "প্রশাসনিক বিভাগ" : "Divisions"}</div>
+                      <div className="text-[11px] text-slate-300">{lang === "bn" ? "বিভাগ" : "Divisions"}</div>
                     </div>
                     <div>
                       <div className="text-2xl font-extrabold text-emerald-300 sm:text-3xl">৬৪</div>
-                      <div className="text-xs text-slate-300">{lang === "bn" ? "দর্শনীয় জেলা" : "Districts"}</div>
+                      <div className="text-[11px] text-slate-300">{lang === "bn" ? "জেলা" : "Districts"}</div>
                     </div>
                     <div>
                       <div className="text-2xl font-extrabold text-white sm:text-3xl">{totalSpots}+</div>
-                      <div className="text-xs text-slate-300">
-                        {lang === "bn" ? "স্পট ও হোটেল" : "Spots & Hotels"}
-                      </div>
+                      <div className="text-[11px] text-slate-300">{lang === "bn" ? "স্পট" : "Spots"}</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-extrabold text-emerald-300 sm:text-3xl">{totalHotels}+</div>
+                      <div className="text-[11px] text-slate-300">{lang === "bn" ? "হোটেল" : "Hotels"}</div>
                     </div>
                   </div>
                 </div>
@@ -560,20 +594,62 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 2. DEDICATED "Explore by Category — Find your perfect kind of adventure" SECTION */}
+          {/* 1B. Quick Search & Trending Destinations Strip */}
+          <section className="border-b border-slate-200 bg-slate-100/90 py-5">
+            <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="relative w-full lg:max-w-md">
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") scrollToDirectory();
+                  }}
+                  placeholder={
+                    lang === "bn"
+                      ? "জেলা, দর্শনীয় স্থান, হোটেল বা খাবার খুঁজুন..."
+                      : "Search district, spot, hotel, or local food..."
+                  }
+                  className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none"
+                />
+                {q && (
+                  <button
+                    onClick={() => setQ("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-semibold text-slate-500">
+                  {lang === "bn" ? "জনপ্রিয়:" : "Trending:"}
+                </span>
+                {POPULAR_SEARCHES.map((term) => (
+                  <button
+                    key={term}
+                    onClick={() => {
+                      setQ(term);
+                      scrollToDirectory();
+                    }}
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 2. Explore by Category — Find your perfect kind of adventure (6 Categories) */}
           <section ref={categoryRef} className="border-b border-slate-200 bg-white py-14">
             <div className="mx-auto max-w-7xl px-4">
               <div className="mx-auto max-w-2xl text-center">
-                <span className="inline-block rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700 border border-emerald-200">
-                  {lang === "bn" ? "অ্যাডভেঞ্চার ক্যাটাগরি" : "Adventure Categories"}
-                </span>
-                <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                  {lang === "bn" ? "Explore by Category • ভ্রমণের ধরন বেছে নিন" : "Explore by Category"}
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                  Explore by Category
                 </h2>
-                <p className="mt-2.5 text-sm text-slate-600 sm:text-base">
-                  {lang === "bn"
-                    ? "Find your perfect kind of adventure — সমুদ্র, পাহাড়, বন কিংবা ঐতিহাসিক নিদর্শন অনুযায়ী পছন্দের গন্তব্য খুঁজুন"
-                    : "Find your perfect kind of adventure"}
+                <p className="mt-2 text-sm text-slate-600 sm:text-base">
+                  Find your perfect kind of adventure
                 </p>
               </div>
 
@@ -593,36 +669,32 @@ export default function HomePage() {
                         isSelected ? "ring-4 ring-emerald-500 ring-offset-2" : ""
                       }`}
                     >
-                      {/* Scenic Background Image */}
                       <img
                         src={cat.image}
-                        alt={lang === "bn" ? cat.title_bn : cat.title_en}
+                        alt={cat.title_en}
                         loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).style.display = "none";
                         }}
                       />
-                      {/* Dark Gradient Overlay */}
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-slate-950/15" />
 
-                      {/* Top Bar: Icon & Spot Count Badge */}
                       <div className="relative flex items-center justify-between p-5">
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-xl backdrop-blur-md">
                           {cat.icon}
                         </span>
                         <span className="rounded-full border border-white/20 bg-black/40 px-3 py-1 text-xs font-bold text-emerald-300 backdrop-blur-md">
-                          {lang === "bn" ? `${count}+ দর্শনীয় স্থান` : `${count}+ Places`}
+                          {lang === "bn" ? `${count}টি স্পট` : `${count} Spots`}
                         </span>
                       </div>
 
-                      {/* Bottom Content */}
                       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                        <h3 className="text-xl font-extrabold tracking-tight group-hover:text-emerald-300 transition-colors">
-                          {lang === "bn" ? cat.title_bn : cat.title_en}
+                        <h3 className="text-xl font-extrabold tracking-tight transition-colors group-hover:text-emerald-300">
+                          {cat.title_en}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-200/90">
-                          {lang === "bn" ? cat.subtitle_bn : cat.subtitle_en}
+                        <p className="mt-0.5 text-xs font-medium text-emerald-200/90">
+                          {cat.title_bn} • {lang === "bn" ? cat.subtitle_bn : cat.subtitle_en}
                         </p>
                         <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
                           <span>
@@ -631,14 +703,55 @@ export default function HomePage() {
                                 ? "✓ ফিল্টার চালু আছে"
                                 : "✓ Active Filter"
                               : lang === "bn"
-                              ? "গন্তব্যগুলো দেখুন →"
-                              : "Explore Adventure →"}
+                              ? "গন্তব্য দেখুন →"
+                              : "Explore →"}
                           </span>
                         </div>
                       </div>
                     </button>
                   );
                 })}
+              </div>
+            </div>
+          </section>
+
+          {/* 2B. Seasonal Highlights Section */}
+          <section id="seasonal-picks" className="border-b border-slate-200 bg-slate-50 py-12">
+            <div className="mx-auto max-w-7xl px-4">
+              <div className="mb-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                  {lang === "bn" ? "ঋতুভিত্তিক ভ্রমণ পরামর্শ" : "Seasonal Travel Picks"}
+                </span>
+                <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
+                  {lang === "bn" ? "কোন ঋতুতে কোথায় ঘুরবেন?" : "Best Destinations by Season"}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {SEASONAL_PICKS.map((pick, idx) => (
+                  <div key={idx} className={`rounded-3xl border p-6 shadow-sm ${pick.accent}`}>
+                    <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-bold">
+                      {lang === "bn" ? pick.badge_bn : pick.badge_en}
+                    </span>
+                    <h3 className="mt-3 text-xl font-extrabold">
+                      {lang === "bn" ? pick.title_bn : pick.title_en}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed opacity-90 sm:text-sm">
+                      {lang === "bn" ? pick.desc_bn : pick.desc_en}
+                    </p>
+                    <button
+                      onClick={() => {
+                        setQ(pick.query);
+                        setDivFilter("ALL");
+                        setAdventureFilter(null);
+                        scrollToDirectory();
+                      }}
+                      className={`mt-4 rounded-xl px-4 py-2 text-xs font-bold transition ${pick.btn}`}
+                    >
+                      {lang === "bn" ? "সংশ্লিষ্ট গন্তব্য দেখুন →" : "Browse Matching Places →"}
+                    </button>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
@@ -653,16 +766,13 @@ export default function HomePage() {
                   </span>
                   <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
                     {activeAdventure
-                      ? lang === "bn"
-                        ? `${activeAdventure.title_bn} — সংশ্লিষ্ট জেলাসমূহ`
-                        : `${activeAdventure.title_en} — Destinations`
+                      ? `${activeAdventure.title_en} (${activeAdventure.title_bn})`
                       : lang === "bn"
                       ? "বিভাগ ও জেলা নির্বাচন করুন"
                       : "Explore Bangladesh by Division"}
                   </h2>
                 </div>
 
-                {/* Search Input */}
                 <div className="relative w-full md:max-w-md">
                   <input
                     value={q}
@@ -685,20 +795,16 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Active Adventure Category Banner */}
               {activeAdventure && (
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-950">
                   <div className="flex items-center gap-2.5">
                     <span className="text-lg">{activeAdventure.icon}</span>
                     <div>
-                      <span className="font-bold">
-                        {lang === "bn" ? activeAdventure.title_bn : activeAdventure.title_en}
-                      </span>{" "}
-                      —{" "}
+                      <span className="font-bold">{activeAdventure.title_en}</span> —{" "}
                       <span>
                         {lang === "bn"
                           ? `এই ক্যাটাগরির স্পট রয়েছে এমন ${filteredDistricts.length}টি জেলা দেখানো হচ্ছে`
-                          : `Showing ${filteredDistricts.length} districts matching this adventure`}
+                          : `Showing ${filteredDistricts.length} districts matching this category`}
                       </span>
                     </div>
                   </div>
@@ -711,7 +817,6 @@ export default function HomePage() {
                 </div>
               )}
 
-              {/* 8 Division Pills */}
               <div className="mt-5 flex flex-wrap gap-2">
                 <button
                   onClick={() => setDivFilter("ALL")}
@@ -738,7 +843,6 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Selected Division Highlight Banner */}
               {selectedDivMeta && (
                 <div
                   className={`mt-5 rounded-2xl bg-gradient-to-r ${selectedDivMeta.gradient} p-4 text-white sm:flex sm:items-center sm:justify-between`}
@@ -758,7 +862,6 @@ export default function HomePage() {
                 </div>
               )}
 
-              {/* 64 Districts Clean Cards Grid */}
               <div className="mt-6">
                 <div className="mb-3 flex items-center justify-between text-xs text-slate-500">
                   <span>
