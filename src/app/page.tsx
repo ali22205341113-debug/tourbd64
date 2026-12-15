@@ -68,13 +68,73 @@ const HERO_SLIDES = [
   },
 ];
 
-const QUICK_CATEGORIES = [
-  { key: "সমুদ্র", icon: "🏖️", label_bn: "সমুদ্র ও দ্বীপ", label_en: "Beaches & Islands", query: "সৈকত" },
-  { key: "পাহাড়", icon: "⛰️", label_bn: "পাহাড় ও ঝর্ণা", label_en: "Hills & Waterfalls", query: "পাহাড়" },
-  { key: "ঐতিহাসিক", icon: "🏛️", label_bn: "ঐতিহাসিক ও দুর্গ", label_en: "Historical Sites", query: "ঐতিহাসিক" },
-  { key: "মসজিদ", icon: "🕌", label_bn: "ধর্মীয় স্থাপনা", label_en: "Religious Sites", query: "মসজিদ" },
-  { key: "বন", icon: "🌿", label_bn: "বন ও প্রকৃতি", label_en: "Forests & Nature", query: "বন" },
-  { key: "জমিদার", icon: "🏰", label_bn: "রাজবাড়ী ও জাদুঘর", label_en: "Palaces & Museums", query: "জমিদার" },
+const ADVENTURE_CATEGORIES = [
+  {
+    id: "beaches",
+    icon: "🏖️",
+    title_en: "Beaches & Islands",
+    title_bn: "সমুদ্র সৈকত ও দ্বীপ",
+    subtitle_en: "Golden sands, coral islands & sunsets",
+    subtitle_bn: "সোনালি বালুকাবেলা ও প্রবাল দ্বীপ",
+    image: "/images/COX-02_Saint_Martin_s_Island.jpg",
+    gradient: "from-sky-900 via-cyan-800 to-blue-950",
+    keywords: ["সৈকত", "দ্বীপ", "beach", "island", "কুয়াকাটা", "পতেঙ্গা"],
+  },
+  {
+    id: "forests",
+    icon: "🌿",
+    title_en: "Forests & Wildlife",
+    title_bn: "বন ও বন্যপ্রাণী",
+    subtitle_en: "Mangroves, national parks & eco-trails",
+    subtitle_bn: "ম্যানগ্রোভ অরণ্য, সাফারি ও ইকোপার্ক",
+    image: "/images/KHU-01_Sundarbans.jpg",
+    gradient: "from-emerald-900 via-green-800 to-teal-950",
+    keywords: ["বন", "সুন্দরবন", "পার্ক", "অরণ্য", "forest", "safari", "উদ্যান"],
+  },
+  {
+    id: "hills",
+    icon: "⛰️",
+    title_en: "Hills & Waterfalls",
+    title_bn: "পাহাড় ও ঝর্ণা",
+    subtitle_en: "Cloud-kissed peaks, lakes & cascades",
+    subtitle_bn: "মেঘের উপত্যকা, লেক ও প্রাকৃতিক ঝর্ণা",
+    image: "/images/BAN-01_Nilgiri_Nilachal_Chimbuk.jpg",
+    gradient: "from-teal-900 via-emerald-800 to-slate-900",
+    keywords: ["পাহাড়", "ঝর্ণা", "লেক", "গুহা", "hill", "waterfall", "lake", "নীলগিরি"],
+  },
+  {
+    id: "heritage",
+    icon: "🏛️",
+    title_en: "Historical & Heritage",
+    title_bn: "ঐতিহাসিক ও প্রত্নতাত্ত্বিক",
+    subtitle_en: "Ancient forts, palaces & UNESCO ruins",
+    subtitle_bn: "প্রাচীন দুর্গ, রাজবাড়ী ও প্রত্ননগরী",
+    image: "/images/DHK-01_Lalbagh_Fort.jpg",
+    gradient: "from-amber-900 via-orange-900 to-stone-950",
+    keywords: ["ঐতিহাসিক", "দুর্গ", "কেল্লা", "জমিদার", "রাজবাড়ী", "বিহার", "প্রত্ন", "জাদুঘর", "স্মৃতিসৌধ"],
+  },
+  {
+    id: "religious",
+    icon: "🕌",
+    title_en: "Religious & Spiritual",
+    title_bn: "ধর্মীয় স্থাপনা ও মাজার",
+    subtitle_en: "Historic mosques, temples & shrines",
+    subtitle_bn: "প্রাচীন মসজিদ, মন্দির, গির্জা ও মাজার",
+    image: "/images/BAG-01_Sixty_Dome_Mosque.jpg",
+    gradient: "from-indigo-900 via-purple-900 to-slate-950",
+    keywords: ["মসজিদ", "মন্দির", "মাজার", "গির্জা", "বৌদ্ধ", "mosque", "temple"],
+  },
+  {
+    id: "rivers",
+    icon: "🚤",
+    title_en: "Rivers, Haors & Tea",
+    title_bn: "নদী, হাওর ও চা বাগান",
+    subtitle_en: "Backwaters, floating markets & tea estates",
+    subtitle_bn: "বিস্তীর্ণ হাওর, নদী মোহনা ও চা বাগান",
+    image: "/images/KIS-02_Nikli_Haor_Mithamain_Road.jpg",
+    gradient: "from-cyan-900 via-teal-800 to-emerald-950",
+    keywords: ["নদী", "হাওর", "মোহনা", "চা", "বিল", "haor", "river", "ঘাট"],
+  },
 ];
 
 const DIVISION_INFO: Record<string, { gradient: string; accent: string; desc_bn: string; desc_en: string }> = {
@@ -160,12 +220,14 @@ export default function HomePage() {
   const [lang, setLang] = useState<"bn" | "en">("bn");
   const [heroIdx, setHeroIdx] = useState(0);
   const [divFilter, setDivFilter] = useState("ALL");
+  const [adventureFilter, setAdventureFilter] = useState<string | null>(null);
   const [selectedDistrictId, setSelectedDistrictId] = useState<number | null>(null);
   const [catFilter, setCatFilter] = useState("ALL");
   const [q, setQ] = useState("");
   const [showImages, setShowImages] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const directoryRef = useRef<HTMLDivElement>(null);
+  const categoryRef = useRef<HTMLElement>(null);
+  const directoryRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (selectedDistrictId !== null) return;
@@ -176,25 +238,56 @@ export default function HomePage() {
   }, [selectedDistrictId]);
 
   const divisions = useMemo(() => {
-    const m = new Map<string, { bn: string; en: string; count: number; spotsCount: number }>();
+    const m = new Map<string, { bn: string; en: string; count: number }>();
     ALL_DISTRICTS.forEach((d) => {
       const prev = m.get(d.division_bn);
       m.set(d.division_bn, {
         bn: d.division_bn,
         en: d.division_en,
         count: (prev?.count || 0) + 1,
-        spotsCount: (prev?.spotsCount || 0) + (d.spots?.length || 0),
       });
     });
     return Array.from(m.values());
   }, []);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    ADVENTURE_CATEGORIES.forEach((cat) => {
+      let total = 0;
+      ALL_DISTRICTS.forEach((d) => {
+        (d.spots || []).forEach((sp: any) => {
+          const hay = `${sp.name_bn || ""} ${sp.name_en || ""} ${sp.category || ""}`.toLowerCase();
+          if (cat.keywords.some((kw) => hay.includes(kw.toLowerCase()))) {
+            total += 1;
+          }
+        });
+      });
+      counts[cat.id] = total;
+    });
+    return counts;
+  }, []);
+
+  const activeAdventure = useMemo(
+    () => ADVENTURE_CATEGORIES.find((c) => c.id === adventureFilter) || null,
+    [adventureFilter]
+  );
+
   const filteredDistricts = useMemo(() => {
     const s = q.trim().toLowerCase();
     return ALL_DISTRICTS.filter((d) => {
       const okDiv = divFilter === "ALL" || d.division_bn === divFilter;
-      if (!s) return okDiv;
-      const hit =
+      if (!okDiv) return false;
+
+      if (activeAdventure) {
+        const hasCatSpot = (d.spots || []).some((sp: any) => {
+          const hay = `${sp.name_bn || ""} ${sp.name_en || ""} ${sp.category || ""}`.toLowerCase();
+          return activeAdventure.keywords.some((kw) => hay.includes(kw.toLowerCase()));
+        });
+        if (!hasCatSpot) return false;
+      }
+
+      if (!s) return true;
+      return (
         d.district_bn.toLowerCase().includes(s) ||
         d.district_en.toLowerCase().includes(s) ||
         (d.famous_local_food || "").toLowerCase().includes(s) ||
@@ -204,10 +297,10 @@ export default function HomePage() {
             x.name_en.toLowerCase().includes(s) ||
             (x.category || "").toLowerCase().includes(s)
         ) ||
-        (d.hotels || []).some((h: any) => h.name.toLowerCase().includes(s));
-      return okDiv && hit;
+        (d.hotels || []).some((h: any) => h.name.toLowerCase().includes(s))
+      );
     });
-  }, [divFilter, q]);
+  }, [divFilter, activeAdventure, q]);
 
   const active = useMemo(
     () => (selectedDistrictId ? ALL_DISTRICTS.find((d) => d.district_id === selectedDistrictId) || null : null),
@@ -247,6 +340,10 @@ export default function HomePage() {
     directoryRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const scrollToCategories = () => {
+    categoryRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const openDistrict = (id: number) => {
     const exists = ALL_DISTRICTS.find((d) => d.district_id === id);
     if (exists) {
@@ -277,6 +374,7 @@ export default function HomePage() {
             onClick={() => {
               setSelectedDistrictId(null);
               setCatFilter("ALL");
+              setAdventureFilter(null);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="flex items-center gap-2.5 text-left"
@@ -286,10 +384,8 @@ export default function HomePage() {
             </span>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-                  {lang === "bn" ? "TourBD64" : "TourBD64"}
-                </span>
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 border border-emerald-200">
+                <span className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">TourBD64</span>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
                   64 Districts
                 </span>
               </div>
@@ -301,17 +397,11 @@ export default function HomePage() {
 
           {!active && (
             <nav className="hidden items-center gap-6 text-xs font-semibold text-slate-600 md:flex">
+              <button onClick={scrollToCategories} className="hover:text-emerald-700">
+                {lang === "bn" ? "ক্যাটাগরি" : "Categories"}
+              </button>
               <button onClick={scrollToDirectory} className="hover:text-emerald-700">
                 {lang === "bn" ? "৬৪ জেলা" : "Destinations"}
-              </button>
-              <button
-                onClick={() => {
-                  setDivFilter("ALL");
-                  scrollToDirectory();
-                }}
-                className="hover:text-emerald-700"
-              >
-                {lang === "bn" ? "৮ বিভাগ" : "Divisions"}
               </button>
               <a href="#travel-faq" className="hover:text-emerald-700">
                 {lang === "bn" ? "ভ্রমণ গাইড ও প্রশ্ন" : "Guides & FAQ"}
@@ -345,9 +435,8 @@ export default function HomePage() {
       {/* COVER PAGE (HOME VIEW) */}
       {!active && (
         <>
-          {/* 1. Full-Bleed Scenic Hero Cover (bangladesh-tour style) */}
+          {/* 1. Full-Bleed Scenic Hero Cover */}
           <section className={`relative overflow-hidden bg-gradient-to-br ${currentSlide.fallbackGradient} text-white`}>
-            {/* Background Hero Image with Dark Overlay */}
             <img
               key={currentSlide.image}
               src={currentSlide.image}
@@ -361,7 +450,6 @@ export default function HomePage() {
 
             <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-20 lg:py-24">
               <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-                {/* Left Main Hero Copy */}
                 <div className="lg:col-span-7">
                   <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-emerald-200 backdrop-blur-md">
                     <span>✨</span>
@@ -392,13 +480,12 @@ export default function HomePage() {
                       : "Explore pristine sea beaches, the Sundarbans mangrove forest, emerald tea gardens, ancient UNESCO heritage sites, and complete travel info across all 64 districts."}
                   </p>
 
-                  {/* Hero CTA Buttons */}
                   <div className="mt-7 flex flex-wrap items-center gap-3">
                     <button
-                      onClick={scrollToDirectory}
+                      onClick={scrollToCategories}
                       className="rounded-2xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-400"
                     >
-                      {lang === "bn" ? "৬৪ জেলা ঘুরে দেখুন ↓" : "Explore 64 Districts ↓"}
+                      {lang === "bn" ? "ক্যাটাগরি অনুযায়ী খুঁজুন ↓" : "Explore by Category ↓"}
                     </button>
                     <button
                       onClick={() => openDistrict(currentSlide.districtId)}
@@ -410,7 +497,6 @@ export default function HomePage() {
                     </button>
                   </div>
 
-                  {/* Quick Stats Bar */}
                   <div className="mt-9 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
                     <div>
                       <div className="text-2xl font-extrabold text-white sm:text-3xl">৮</div>
@@ -421,9 +507,7 @@ export default function HomePage() {
                       <div className="text-xs text-slate-300">{lang === "bn" ? "দর্শনীয় জেলা" : "Districts"}</div>
                     </div>
                     <div>
-                      <div className="text-2xl font-extrabold text-white sm:text-3xl">
-                        {totalSpots}+
-                      </div>
+                      <div className="text-2xl font-extrabold text-white sm:text-3xl">{totalSpots}+</div>
                       <div className="text-xs text-slate-300">
                         {lang === "bn" ? "স্পট ও হোটেল" : "Spots & Hotels"}
                       </div>
@@ -431,11 +515,10 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Right Featured Spot Showcase Card (like bangladesh-tour.vercel.app hero switcher) */}
                 <div className="lg:col-span-5">
                   <div className="overflow-hidden rounded-3xl border border-white/20 bg-slate-900/75 p-5 shadow-2xl backdrop-blur-md">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="rounded-full bg-emerald-500/20 px-3 py-1 font-semibold text-emerald-300 border border-emerald-400/30">
+                      <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 font-semibold text-emerald-300">
                         {lang === "bn" ? currentSlide.tag_bn : currentSlide.tag_en}
                       </span>
                       <span className="text-slate-400">
@@ -458,7 +541,6 @@ export default function HomePage() {
                         {lang === "bn" ? "বিস্তারিত ভ্রমণ গাইড →" : "Explore Destination →"}
                       </button>
 
-                      {/* Slide Dots */}
                       <div className="flex items-center gap-1.5">
                         {HERO_SLIDES.map((s, idx) => (
                           <button
@@ -478,48 +560,91 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 2. Explore by Category Section */}
-          <section className="border-b border-slate-200 bg-white">
-            <div className="mx-auto max-w-7xl px-4 py-10">
-              <div className="flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-                    {lang === "bn" ? "পছন্দ অনুযায়ী ভ্রমণ ধরন খুঁজুন" : "Explore by Category"}
-                  </h2>
-                  <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                    {lang === "bn"
-                      ? "সমুদ্র, পাহাড়, ঐতিহাসিক স্থাপনা কিংবা বনাঞ্চল—যেকোনো ক্যাটাগরিতে ক্লিক করুন"
-                      : "Find your perfect kind of adventure across Bangladesh"}
-                  </p>
-                </div>
+          {/* 2. DEDICATED "Explore by Category — Find your perfect kind of adventure" SECTION */}
+          <section ref={categoryRef} className="border-b border-slate-200 bg-white py-14">
+            <div className="mx-auto max-w-7xl px-4">
+              <div className="mx-auto max-w-2xl text-center">
+                <span className="inline-block rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700 border border-emerald-200">
+                  {lang === "bn" ? "অ্যাডভেঞ্চার ক্যাটাগরি" : "Adventure Categories"}
+                </span>
+                <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                  {lang === "bn" ? "Explore by Category • ভ্রমণের ধরন বেছে নিন" : "Explore by Category"}
+                </h2>
+                <p className="mt-2.5 text-sm text-slate-600 sm:text-base">
+                  {lang === "bn"
+                    ? "Find your perfect kind of adventure — সমুদ্র, পাহাড়, বন কিংবা ঐতিহাসিক নিদর্শন অনুযায়ী পছন্দের গন্তব্য খুঁজুন"
+                    : "Find your perfect kind of adventure"}
+                </p>
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {QUICK_CATEGORIES.map((c) => (
-                  <button
-                    key={c.key}
-                    onClick={() => {
-                      setDivFilter("ALL");
-                      setQ(c.query);
-                      scrollToDirectory();
-                    }}
-                    className="group flex flex-col items-start rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-left transition hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50/50 hover:shadow-sm"
-                  >
-                    <span className="text-2xl">{c.icon}</span>
-                    <span className="mt-2.5 text-xs font-bold text-slate-900 group-hover:text-emerald-800 sm:text-sm">
-                      {lang === "bn" ? c.label_bn : c.label_en}
-                    </span>
-                    <span className="mt-0.5 text-[11px] text-slate-500">
-                      {lang === "bn" ? "খুঁজুন →" : "Filter →"}
-                    </span>
-                  </button>
-                ))}
+              <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {ADVENTURE_CATEGORIES.map((cat) => {
+                  const isSelected = adventureFilter === cat.id;
+                  const count = categoryCounts[cat.id] || 0;
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => {
+                        setAdventureFilter(isSelected ? null : cat.id);
+                        setDivFilter("ALL");
+                        scrollToDirectory();
+                      }}
+                      className={`group relative h-60 overflow-hidden rounded-3xl bg-gradient-to-br ${cat.gradient} text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                        isSelected ? "ring-4 ring-emerald-500 ring-offset-2" : ""
+                      }`}
+                    >
+                      {/* Scenic Background Image */}
+                      <img
+                        src={cat.image}
+                        alt={lang === "bn" ? cat.title_bn : cat.title_en}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = "none";
+                        }}
+                      />
+                      {/* Dark Gradient Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-slate-950/15" />
+
+                      {/* Top Bar: Icon & Spot Count Badge */}
+                      <div className="relative flex items-center justify-between p-5">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-xl backdrop-blur-md">
+                          {cat.icon}
+                        </span>
+                        <span className="rounded-full border border-white/20 bg-black/40 px-3 py-1 text-xs font-bold text-emerald-300 backdrop-blur-md">
+                          {lang === "bn" ? `${count}+ দর্শনীয় স্থান` : `${count}+ Places`}
+                        </span>
+                      </div>
+
+                      {/* Bottom Content */}
+                      <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                        <h3 className="text-xl font-extrabold tracking-tight group-hover:text-emerald-300 transition-colors">
+                          {lang === "bn" ? cat.title_bn : cat.title_en}
+                        </h3>
+                        <p className="mt-1 text-xs text-slate-200/90">
+                          {lang === "bn" ? cat.subtitle_bn : cat.subtitle_en}
+                        </p>
+                        <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                          <span>
+                            {isSelected
+                              ? lang === "bn"
+                                ? "✓ ফিল্টার চালু আছে"
+                                : "✓ Active Filter"
+                              : lang === "bn"
+                              ? "গন্তব্যগুলো দেখুন →"
+                              : "Explore Adventure →"}
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </section>
 
           {/* 3. Interactive 8 Divisions & 64 Districts Directory */}
-          <section ref={directoryRef} className="mx-auto max-w-7xl px-4 py-10">
+          <section ref={directoryRef} className="mx-auto max-w-7xl px-4 py-12">
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 md:flex-row md:items-center">
                 <div>
@@ -527,7 +652,13 @@ export default function HomePage() {
                     {lang === "bn" ? "৮ বিভাগ ও ৬৪ জেলা ডিরেক্টরি" : "Divisions & 64 Districts"}
                   </span>
                   <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
-                    {lang === "bn" ? "বিভাগ ও জেলা নির্বাচন করুন" : "Explore Bangladesh by Division"}
+                    {activeAdventure
+                      ? lang === "bn"
+                        ? `${activeAdventure.title_bn} — সংশ্লিষ্ট জেলাসমূহ`
+                        : `${activeAdventure.title_en} — Destinations`
+                      : lang === "bn"
+                      ? "বিভাগ ও জেলা নির্বাচন করুন"
+                      : "Explore Bangladesh by Division"}
                   </h2>
                 </div>
 
@@ -553,6 +684,32 @@ export default function HomePage() {
                   )}
                 </div>
               </div>
+
+              {/* Active Adventure Category Banner */}
+              {activeAdventure && (
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-950">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-lg">{activeAdventure.icon}</span>
+                    <div>
+                      <span className="font-bold">
+                        {lang === "bn" ? activeAdventure.title_bn : activeAdventure.title_en}
+                      </span>{" "}
+                      —{" "}
+                      <span>
+                        {lang === "bn"
+                          ? `এই ক্যাটাগরির স্পট রয়েছে এমন ${filteredDistricts.length}টি জেলা দেখানো হচ্ছে`
+                          : `Showing ${filteredDistricts.length} districts matching this adventure`}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setAdventureFilter(null)}
+                    className="rounded-xl bg-emerald-700 px-3 py-1.5 font-semibold text-white hover:bg-emerald-800"
+                  >
+                    {lang === "bn" ? "সব ক্যাটাগরি দেখান ✕" : "Clear Category ✕"}
+                  </button>
+                </div>
+              )}
 
               {/* 8 Division Pills */}
               <div className="mt-5 flex flex-wrap gap-2">
@@ -609,15 +766,16 @@ export default function HomePage() {
                       ? `দেখানো হচ্ছে ${filteredDistricts.length}টি জেলা`
                       : `Showing ${filteredDistricts.length} districts`}
                   </span>
-                  {(q || divFilter !== "ALL") && (
+                  {(q || divFilter !== "ALL" || adventureFilter) && (
                     <button
                       onClick={() => {
                         setQ("");
                         setDivFilter("ALL");
+                        setAdventureFilter(null);
                       }}
                       className="font-semibold text-emerald-700 hover:underline"
                     >
-                      {lang === "bn" ? "সব ফিল্টার মুছুন" : "Clear filters"}
+                      {lang === "bn" ? "সব ফিল্টার মুছুন" : "Reset all filters"}
                     </button>
                   )}
                 </div>
@@ -681,7 +839,7 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 4. Travel FAQs Section (bangladesh-tour style) */}
+          {/* 4. Travel FAQs Section */}
           <section id="travel-faq" className="mx-auto max-w-4xl px-4 py-10">
             <div className="text-center">
               <h2 className="text-2xl font-extrabold text-slate-900">
@@ -986,7 +1144,7 @@ export default function HomePage() {
         </main>
       )}
 
-      {/* Clean Footer (bangladesh-tour style) */}
+      {/* Clean Footer */}
       <footer className="mt-12 border-t border-slate-200 bg-slate-900 text-slate-300">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-3">
           <div>
@@ -1046,7 +1204,8 @@ export default function HomePage() {
           </div>
         </div>
         <div className="border-t border-slate-800 py-4 text-center text-[11px] text-slate-500">
-          © {new Date().getFullYear()} TourBD64 • {lang === "bn" ? "সুন্দর বাংলাদেশ ভ্রমণ গাইড" : "Beautiful Bangladesh Travel Guide"}
+          © {new Date().getFullYear()} TourBD64 •{" "}
+          {lang === "bn" ? "সুন্দর বাংলাদেশ ভ্রমণ গাইড" : "Beautiful Bangladesh Travel Guide"}
         </div>
       </footer>
     </div>
