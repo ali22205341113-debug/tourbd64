@@ -68,6 +68,7 @@ const HERO_SLIDES = [
   },
 ];
 
+// প্রতিটি ক্যাটাগরির নিজস্ব নির্ভুল কভার ইমেজ (কোনো ক্রস-ক্যাটাগরি ছবি নেই)
 const ADVENTURE_CATEGORIES = [
   {
     id: "beaches",
@@ -438,7 +439,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Sticky Minimal Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <button
@@ -508,7 +508,6 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* COVER PAGE (HOME VIEW) */}
       {!active && (
         <>
           {/* 1. Full-Bleed Scenic Hero Cover */}
@@ -1297,7 +1296,6 @@ export default function HomePage() {
         </main>
       )}
 
-      {/* Clean Footer */}
       <footer className="mt-12 border-t border-slate-200 bg-slate-900 text-slate-300">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-3">
           <div>
